@@ -22,6 +22,13 @@ st.set_page_config(
 load_dotenv()
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 
+# Fallback for Streamlit Cloud Secrets
+if not GOOGLE_API_KEY:
+    try:
+        GOOGLE_API_KEY = st.secrets["GOOGLE_API_KEY"]
+    except:
+        pass
+
 # ----------------- CUSTOM CSS (GLASSMORPHISM) -----------------
 st.markdown("""
 <style>
